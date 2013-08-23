@@ -31,13 +31,12 @@ Morphium supports automatic index creation. But those indexes are only created, 
      ....
   }
 This will create several indexes, if the collection is about to be created (and only then):
-```java
-timestamp
-timestamp and level
-host_name and timestamp
-hostname, level and timestamp (-1)
-host_name
-a 2D-Index for geospacial search on the field position
-and a unique index for the unique_field
+* timestamp
+* timestamp and level
+* host_name and timestamp
+* hostname, level and timestamp (-1)
+* host_name
+* a 2D-Index for geospacial search on the field position
+* and a unique index for the unique_field
 
 When you have added the Index-Annotation to your entities, you can also use the Method morphium.ensureIndex(MyEntity.class) to honor those calls. This will ensure indices now, no matter whether the collection exists or not (use with care!)
