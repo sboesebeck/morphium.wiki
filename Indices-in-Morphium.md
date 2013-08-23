@@ -9,6 +9,7 @@ The easiest way to make sure that indices are in place is by calling the method 
    complexIndex.put("_id",-1);
    morphium.ensureIndex(MyEntity.class,complexIndex);
 ```
+
 Be careful: Index creation might cause your Mongo to freeze for a while depending on the size of your collections.
 
 # Automatic Index creation
