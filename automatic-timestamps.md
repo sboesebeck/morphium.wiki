@@ -3,9 +3,9 @@ This is something quite common: you want to know, when your data was last change
 ```java
  @Entity
     @NoCache
-    @StoreLastAccess
-    @StoreLastChange
-    @StoreCreationTime
+    @LastAccess
+    @LastChange
+    @CreationTime
     public static class TstObjLA {
         @Id
         private ObjectId id;
