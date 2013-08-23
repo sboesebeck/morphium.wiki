@@ -26,7 +26,11 @@ Asynchronous calls will be issued at once to the mongoDb but the calling thread 
 This means, all write access to this type will be stored for 5 seconds or 1000 entries, whichever occurs first. If you want to specify a different behavior when the maximum number of entries is reached, you can specify a strategy:
 
 `WRITE_NEW`: write newest entry (synchronous and not add to buffer)
+
 `WRITE_OLD`: write some old entries (and remove from buffer)
+
 `DEL_OLD`: delete old entries from buffer - oldest elements won't be written to Mongo!
+
 `IGNORE_NEW`: just ignore incoming - newest elements WILL NOT BE WRITTEN!
+
 `JUST_WARN`: increase buffer and warn about it
