@@ -26,5 +26,5 @@ And the subclass:
       private List<Person> parentFrom;
       ...
    }
-```java
+```
 Please keep in mind, that unless specified otherwise, the classname will be taken as the name for your collection. Also, be sure to store your classname in the collection (set polymorph=true in @Entity annotation) if you want to store them in one collection.
