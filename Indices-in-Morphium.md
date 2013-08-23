@@ -31,6 +31,7 @@ Morphium supports automatic index creation. But those indexes are only created, 
      //additional fields and methods
      ....
   }
+```
 This will create several indexes, if the collection is about to be created (and only then):
 * timestamp
 * timestamp and level
