@@ -166,29 +166,29 @@ These examples are from the JUnit-Tests - have a look at the Test-Package in the
 Then you are good to go...
 ```java
      MorphiumSingleton.get().clearCollection(UncachedObject.class);
-        log.info("Preparing a list...");
+     log.info("Preparing a list...");
 
-        long start = System.currentTimeMillis();
-        List<UncachedObject> lst = new ArrayList<UncachedObject>();
-        for (int i = 1; i <= NO_OBJECTS; i++) {
+     long start = System.currentTimeMillis();
+     List<UncachedObject> lst = new ArrayList<UncachedObject>();
+     for (int i = 1; i <= NO_OBJECTS; i++) {
             UncachedObject o = new UncachedObject();
             o.setCounter(i);
             o.setValue("Uncached " + i);
             lst.add(o);
-        }
-        MorphiumSingleton.get().storeList(lst);
-        long dur = System.currentTimeMillis() - start;
-        log.info("Storing a list  took " + dur + " ms");
-        assert (dur < NO_OBJECTS * 1.5) : "Storing took way too long";
+     }
+     MorphiumSingleton.get().storeList(lst);
+     long dur = System.currentTimeMillis() - start;
+     log.info("Storing a list  took " + dur + " ms");
+     assert (dur < NO_OBJECTS * 1.5) : "Storing took way too long";
 
-        start = System.currentTimeMillis();
-        for (int i = 1; i <= NO_OBJECTS; i++) {
-            Query<UncachedObject> q = MorphiumSingleton.get().createQueryFor(UncachedObject.class);
-            q.f("counter").eq(i);
-            List<UncachedObject> l = q.asList();
-            assert (l != null && l.size() > 0) : "Nothing found!?!?!?!? Value: " + i;
-            UncachedObject fnd = l.get(0);
-            assert (fnd != null) : "Error finding element with id " + i;
+     start = System.currentTimeMillis();
+     for (int i = 1; i <= NO_OBJECTS; i++) {
+         Query<UncachedObject> q = MorphiumSingleton.get().createQueryFor(UncachedObject.class);
+         q.f("counter").eq(i);
+         List<UncachedObject> l = q.asList();
+         assert (l != null && l.size() > 0) : "Nothing found!?!?!?!? Value: " + i;
+         UncachedObject fnd = l.get(0);
+         assert (fnd != null) : "Error finding element with id " + i;
             assert (fnd.getCounter() == i) : "Counter not equal: " + fnd.getCounter() + " vs. " + i;
             assert (fnd.getValue().equals("Uncached " + i)) : "value not equal: " + fnd.getCounter() + "(" + fnd.getValue() + ") vs. " + i;
         }
