@@ -2,16 +2,18 @@
 This short tutorial should show you the way how to use Morphium in the easiest of ways. Just read through and you will be able to use morphium in your project.
 
 # Configuring Morphium
-Morphium is designed to be as flexible as it is easy to use. So, best have a look at how to use Morphium in the simplest way using the Singleton accessor:
+Morphium is designed to be as flexible as possible and as easy to use as possible:_
 ```java
     //Configure your connection to Mongo
-    MorphiumConfig cfg = new MorphiumConfig("calugaTestDb", 5, 50000, 5000);
+    MorphiumConfig cfg = new MorphiumConfig();
+    cfg.setDatabase("morphium_test");
+    cfg.setGlobalCacheValidTime(5000);
     cfg.addAddress("localhost", 27017);
     cfg.setWriteCacheTimeout(100);
     Morphium morphium=new Morphium(cfg);   
 ```
 
-This configures Morphium to access a Single MongoDB Node (no ReplicaSet) with at maximum 5 connections in the pool. The "globalCacheValidTime" is 50000 ms, which means, objects with in cache will be removed after 50seconds, if not specified otherwise. The CacheHouskeepingThread clears those outdated objects every 5000ms (or 5 seconds).
+This configures Morphium to access a Single MongoDB Node (no ReplicaSet) with at maximum 5 connections in the pool. The "globalCacheValidTime" is 50000 ms, which means, objects with in cache will be removed after 50seconds, if not specified otherwise. 
 
 # Definition of Entities
 Now - the morphium is configured, let's create an Entity:
