@@ -26,6 +26,8 @@ I used my experience in the Caluga DB Modeller to build a 100% pure Java version
 * lots of Bug fixes (thanks to jqzone)
 * new write Buffer implementation
 * async and buffered writes now possible (and even async buffered writes)
+## 2.0.21 bugfix release
+includes minor bugfixes and removes the unwanted configmanager. If you still need it, feel free to use the code of ConfigManager in your project (drop-in-release). Contact me, if you have any questions
 ## 2.0.20 bugfix for querying subdocuments
 in addition: some new unset-Operations were added
 ## 2.0.19 bugfix release
