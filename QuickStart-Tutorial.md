@@ -152,7 +152,7 @@ This is the easiest way to read in a list of objects. Please keep in mind that t
 If you only want to have the first element of such a query, you should use get()instead of asList() as this would limit the request to 1. But you can skip, limit and sort your query as you like:
 ```java
    Query<CachedObject> q=MorphiumSingleton.get().createQueryFor(CachedObject.class);
-   q=q.f("counter").lt(10).limit(5).skip(2).order("-counter");
+   q=q.f("counter").lt(10).limit(5).skip(2).sort("-counter");
    List<CachedObject> lst=q.asList();
 ```
 
