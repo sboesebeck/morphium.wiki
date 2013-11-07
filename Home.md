@@ -1,7 +1,7 @@
 # What is Morphium?
 We needed an Object-Mapping for MongoDB. Unfortunately most of the other project lack support for some things:
 
-* Possibility of Caching (High Load Applications)
+* Possibility of Caching (High Load Applications) - see [Caching](https://github.com/sboesebeck/morphium/wiki/Caching)
 * Thread Safety
 * possibility to run in clustered environment and cluster awareness
 * flexible mappings
