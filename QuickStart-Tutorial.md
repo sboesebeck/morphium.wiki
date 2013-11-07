@@ -197,3 +197,28 @@ Then you are good to go...
         dur = System.currentTimeMillis() - start;
         log.info("Searching  took " + dur + " ms");
 ```
+#Annotations im Morphium
+Morphium supports a long list of annotations and here a list of the more common ones, you'd probably use more often:
+* @Entity - needs to be added to a class in order to be able to store it with morphium. A vary similar annotation is @Embedded, which means that this object is only used Embedded. The main difference between the two is, that @Entity marked classes must define an @Id property, @Embedded marked classes do not have to.
+* @Id - put to a field. This is the main ID of this Entity
+* @Index - one of the most important annotations at all. Define indices for fields or the class. This annotation also marks the Entity for use of Indices. So if you want to have indices at a certain property, you need to add that annotation to the class and the property - for more information take a look at the [Indexes](https://github.com/sboesebeck/morphium/wiki/Indexes) page in the wiki - Example:
+```java
+@Index
+@Entity
+public class MyEntity {
+     @Id private String myId;
+     @Index private String name;
+}
+```
+* @CreationTime - if you want to keep a timestamp of creation time in your entities, this helps. Here also, the Annotation is needed both on the class level and the property that will contain the data.
+* @LifeCycle - this is the marker on class level, that you want to use the lifecycle callback methods. You need to specify the methods with the corresponding callback, e.g. @PreDelete, @PreStore, @PostStore ...
+* @Cache - define cache settings for this Entity - see [Caching](https://github.com/sboesebeck/morphium/wiki/Caching). If you want explicitly to disable caching for this type, add @NoCache to the class
+* @WriteSafety - this is the corresponding annotation to the MongoDrivers' WriteConcern - here you can specify, how secure your data needs to be stored, like in this example (timeout 0 means wait forever), which represents maximum security.
+```java
+@WriteSafety(timeout = 0,level = SafetyLevel.WAIT_FOR_ALL_SLAVES,waitForJournalCommit = true)
+@Entity
+public class MyClass { ... }
+//Hint: WAIT_FOR_ALL_SLAVES waits for all AVAILABLE (current online, not online) slaves
+```
+* @ReadPreference - define the read preference level for this entity. Overrides the default value set in config. Means, you can specify per type whether or not slaves are ok to read from.
+* All annotations can be inherited, have a closer look in the wiki at [Annotation inheritance](https://github.com/sboesebeck/morphium/wiki/Annotation-Inheritance-in-Morphium)
