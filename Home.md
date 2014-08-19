@@ -20,7 +20,7 @@ I used my experience in the Caluga DB Modeller to build a 100% pure Java version
 
 # Latest Release: 2.2.x
 Adds a lot of bugfixes and new features. 
-* support for capped collections
+* support for capped collections (new annotation `@Capped`)
 * storing timestamps of auto variables like @Created as String
 * bugfixes with list storage
 * replicaset improvements
