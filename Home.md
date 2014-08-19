@@ -18,8 +18,19 @@ Morphium supports inheritance of morphium specific annotations.
 
 I used my experience in the Caluga DB Modeller to build a 100% pure Java version of a Object Mapping Tool for MongoDB, that realizes all of those features mentioned above (and more).
 
+# Latest Release: 2.2.x
+Adds a lot of bugfixes and new features. 
+* support for capped collections
+* storing timestamps of auto variables like @Created as String
+* bugfixes with list storage
+* replicaset improvements
+* bulk request support
+* bulk request interally used for bulk updates and inserts
+* support latest mongodb driver (2.12.2)
+* support latest mongodb version (2.6.3)
+minor improvements and API changes.
 
-# Now Available: New Major Release 2.0
+# New Major Release 2.0
 * Reads and writes now support asynchronous mode. => AsyncApi
 * simpified API, making things a bit more legible
 * removed lot's of unneccessary stuff
