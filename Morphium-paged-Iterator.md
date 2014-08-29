@@ -154,3 +154,23 @@ The output is as follows:
 14:21:14,088 INFO  [main] IteratorTest: done...
 ```
 The first chunk is ok, but all that follow are not. Fortunately count did not change or in this case, the iterator would never stop. Hence, if your collection changes while you're iterating over it, you might get inexpected results. Writing to the same collection within the loop of the iterator is generally a bad idea...
+
+#Advanced Features
+
+Since V2.2.5 the morphium iterator supports lookahead (prefetching). This means its not only possible to define a window size to step through your data, but also how many of those windows should be prefetched, while you step through the first one.
+
+This works totally transparent for the user, its just a simple call to activate this feature:
+
+```
+theQuery.asIterable(1000,5); //window size 1000, 5 windows prefetch
+```
+
+Since 2.2.5 the morphium iterator is also able to be used by multiple threads simultaneously. This means, several threads access the _same_ iterator. This might be useful for querying and alike.
+To use that, you only need to set setMultithreaddedAccess to true in the iterator itself:
+
+```
+MorphiumIterator<MyEntity> it=theQuery.asIterable(1000,15)
+it.setMultithreaddedAccess(true);
+```
+
+*Attention*: Setting mutlithreaddedAccess to true will cause the iterator to be a bit slower as it has to do some things in a `synchronized` fashion.
