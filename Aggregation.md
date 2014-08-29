@@ -56,4 +56,5 @@ jsReduce is the call to reduce the data to what is needed, here count all object
 jsFinalize: Javascript code to finalize the data, if no function is specified in the string, function(data) {and the closing brackets are added. Here: finalize calculates the avg of all values
 you might also add fields to group by. Those might either all be not prefixed or prefixed with a - to have it not grouped by that
 the return value is a list of DBObject, containing at least the values from the initialMap given in the call!
-Attention this might cause heavy load on the mongo if the correct indices are missing.
+
+**Attention** this might cause heavy load on the mongo if the correct indices are missing.
