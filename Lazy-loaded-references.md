@@ -9,7 +9,7 @@ public class MyEntity {
    @Reference
    private MyEntity ent; //will be loaded when this object is loaded - use with caution
                          //this could cause an endless loop
-   private MyEntity embedded; //this object is not available on its on
+   private MyEntity embedded; //this object is not available on its own
                               //its embedded as subobject in this one
 }
 ```
@@ -17,4 +17,4 @@ public class MyEntity {
 
 
 # how does it work
-When a reference is being lazy loaded, the corresponding field will be set with an Proxy for an instance of the correct type, where only the ObjectID is set. Any access to it will be catches by the proxy, and any method will cause the object to be read from DB and unmarshalled. Hence this object will only be loaded upon first access..
+When a reference is being lazy loaded, the corresponding field will be set with a Proxy for an instance of the correct type, where only the ObjectID is set. Any access to it will be catched by the proxy, and any method will cause the object to be read from DB and unmarshalled. Hence this object will only be loaded upon first access..
