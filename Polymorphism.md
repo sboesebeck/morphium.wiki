@@ -1,4 +1,4 @@
-Polymorphism in Morphium
+# Polymorphism in Morphium
 
 Morphium supports polymorphism. That means, you can store objects of different kind in one collection and process them with a single call. Please keep these things in mind when using polymorphsim in morphium:
 * you need to make sure that all types are stored in the same collection. Usually you would do that by providing an own name provider
