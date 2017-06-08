@@ -1,4 +1,5 @@
 #Name provider
+
 mongo is really fast and stores a lot of date in no time. Sometimes it's hard then, to get this data out of mongo again, especially for logs this might be an issue (in our case, we had more than a 100 million entries in one collection). It might be a good idea to change the collection name upon some rule (by date, timestamp whatever you like). Morphium supports this using a strategy-pattern.
 ```java
 public class DatedCollectionNameProvider implements NameProvider{
