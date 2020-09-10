@@ -122,7 +122,7 @@ If this is a newly created entry, the field with the @Idannotation will contain 
 # Querying objects
 Querying in Morphium is quite easy, there is a simple access method, which is more or less fluent. Have a look:
 ```java
-   Query<UncachedObject> q=MorphiumSingleton.get().createQueryFor(UncachedObject.class);
+   Query<UncachedObject> q=morphium.createQueryFor(UncachedObject.class);
    q=q.f("counter").eq(7);
    List<UncachedObject> list=q.asList();
 ```
@@ -151,7 +151,7 @@ This is the easiest way to read in a list of objects. Please keep in mind that t
 
 If you only want to have the first element of such a query, you should use get()instead of asList() as this would limit the request to 1. But you can skip, limit and sort your query as you like:
 ```java
-   Query<CachedObject> q=MorphiumSingleton.get().createQueryFor(CachedObject.class);
+   Query<CachedObject> q=morphium.createQueryFor(CachedObject.class);
    q=q.f("counter").lt(10).limit(5).skip(2).sort("-counter");
    List<CachedObject> lst=q.asList();
 ```
@@ -160,14 +160,10 @@ This would result in a list of max 5 entries (`limit(5)`) skipping the first 2 r
 Please keep in mind that every different query to morphium will create a cache entry! Even if the objects would be the same!
 
 # Complete Examples
-These examples are from the JUnit-Tests - have a look at the Test-Package in the source-code for more examples. They use a MorphiumSingleton-Object, which you can use as well. Just configure the Singleton with:
+These examples are from the JUnit-Tests - have a look at the Test-Package in the source-code for more examples. The tests are subclasses of `MorphiumTestBase` and inherit a configured morphium instance.
+
 ```java
-  MorphiumSingleton.setConfig(morphiumConfig);
-  Query<Pojo> q=MorphiumSingleton.get().createQueryFor(Pojo.class).f(...);
-```
-Then you are good to go...
-```java
-     MorphiumSingleton.get().clearCollection(UncachedObject.class);
+     morphium.clearCollection(UncachedObject.class);
      log.info("Preparing a list...");
 
      long start = System.currentTimeMillis();
@@ -178,14 +174,14 @@ Then you are good to go...
             o.setValue("Uncached " + i);
             lst.add(o);
      }
-     MorphiumSingleton.get().storeList(lst);
+     morphium.storeList(lst);
      long dur = System.currentTimeMillis() - start;
      log.info("Storing a list  took " + dur + " ms");
      assert (dur < NO_OBJECTS * 1.5) : "Storing took way too long";
 
      start = System.currentTimeMillis();
      for (int i = 1; i <= NO_OBJECTS; i++) {
-         Query<UncachedObject> q = MorphiumSingleton.get().createQueryFor(UncachedObject.class);
+         Query<UncachedObject> q = morphium.createQueryFor(UncachedObject.class);
          q.f("counter").eq(i);
          List<UncachedObject> l = q.asList();
          assert (l != null && l.size() > 0) : "Nothing found!?!?!?!? Value: " + i;
@@ -218,7 +214,7 @@ public class MyEntity {
 @WriteSafety(timeout = 0,level = SafetyLevel.WAIT_FOR_ALL_SLAVES,waitForJournalCommit = true)
 @Entity
 public class MyClass { ... }
-//Hint: WAIT_FOR_ALL_SLAVES waits for all AVAILABLE (current online, not online) slaves
+//Hint: WAIT_FOR_ALL_SLAVES waits for all AVAILABLE (current online) slaves
 ```
 * @ReadPreference - define the read preference level for this entity. Overrides the default value set in config. Means, you can specify per type whether or not slaves are ok to read from.
 * All annotations can be inherited, have a closer look in the wiki at [Annotation inheritance](https://github.com/sboesebeck/morphium/wiki/Annotation-Inheritance-in-Morphium)
