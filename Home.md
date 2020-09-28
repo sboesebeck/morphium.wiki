@@ -18,7 +18,10 @@ Morphium supports inheritance of morphium specific annotations.
 
 I used my experience in the Caluga DB Modeller to build a 100% pure Java version of a Object Mapping Tool for MongoDB, that realizes all of those features mentioned above (and more).
 
-# Latest Version: 3.x
+# Version: 4.x
+Changed a lot again, especially when it comes to messaging and performance, InMemoryDriver and Aggregation.
+
+# Version: 3.x
 Changed a lot in the architecture of the library. Especially reducing dependencies to other libs. And making it possible to use a different driver than the default java Driver. There are some example implementation (like an InMemoryDriver for mocking during tests) here: https://github.com/sboesebeck/morphium-drivers
 
 # Release: 2.2.x
