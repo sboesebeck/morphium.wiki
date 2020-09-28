@@ -20,6 +20,8 @@ I used my experience in the Caluga DB Modeller to build a 100% pure Java version
 
 # Version: 4.x
 Changed a lot again, especially when it comes to messaging and performance, InMemoryDriver and Aggregation.
+- since 4.2: a lot of helper methods for convenient aggregation support
+
 
 # Version: 3.x
 Changed a lot in the architecture of the library. Especially reducing dependencies to other libs. And making it possible to use a different driver than the default java Driver. There are some example implementation (like an InMemoryDriver for mocking during tests) here: https://github.com/sboesebeck/morphium-drivers
