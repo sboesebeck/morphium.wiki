@@ -46,18 +46,16 @@ mvn test -Dmorphium.driver=inmem
 - ✅ **Basic Stages**: $match, $group, $sort, $limit, $skip, $project
 - ✅ **Group Operators**: $sum, $avg, $min, $max, $first, $last, $push, $addToSet
 - ✅ **MapReduce**: Full JavaScript-based MapReduce with GraalJS engine
-- ✅ **Advanced Stages**: $lookup, $unwind, $facet, $graphLookup, $bucket, $mergeObjects
+- ⚠️ **Advanced Stages**: $lookup, $unwind, $facet (limited support)
 
-### Change Streams (v6.1)
+### Change Streams (v6.0)
 - ✅ **Event Types**: insert, update, delete, drop operations
 - ✅ **Document Snapshots**: Immutable snapshots prevent dirty reads
 - ✅ **Pipeline Filtering**: Filter events with aggregation pipelines
 - ✅ **Full Document Support**: Access complete document in change events
 - ✅ **Database-scoped Sharing**: Optional driver sharing for multiple Morphium instances (opt-in)
-- ✅ **Database-level Watches**: Watch all collections in a database (v6.1.0)
-- ✅ **MorphiumServer Integration**: Full change stream support via wire protocol (v6.1.0)
 
-### Messaging System (v6.1)
+### Messaging System (v6.0)
 - ✅ **StandardMessaging**: Single-collection messaging with change streams
 - ✅ **MultiCollectionMessaging**: Multi-collection messaging
 - ✅ **Exclusive Messages**: Single-consumer message processing
@@ -67,20 +65,18 @@ mvn test -Dmorphium.driver=inmem
 ### Indexes
 - ✅ **Single Field Indexes**: Basic indexing support
 - ⚠️ **Compound Indexes**: Limited support
-- ✅ **Text Indexes**: Full text search support with MongoDB-compatible `$text` queries (v6.1)
+- ❌ **Text Indexes**: Not fully implemented
 - ❌ **Geospatial Indexes**: Limited geospatial support
 
 ### Transactions
 - ✅ **Basic Transactions**: start, commit, abort (single-instance)
 - ❌ **Multi-document ACID**: Limited to single instance
-- ⚠️ **Replica Sets**: Experimental support in `MorphiumServer` (v6.1); no replica set simulation within a single `InMemoryDriver` instance.
+- ❌ **Distributed Transactions**: No replica set support
 
-## V6.1 Improvements
-
-Morphium 6.1 introduced the features that make MorphiumServer a true **drop-in replacement** for MongoDB:
+## V6.0 Improvements
 
 ### Change Stream Enhancements
-The v6.1 release significantly improved change stream reliability and feature parity:
+The v6.0 release significantly improved change stream reliability:
 
 **Deep Copy Snapshots**
 ```java
@@ -94,7 +90,7 @@ morphium.watch(UncachedObject.class, evt -> {
 
 **Database-scoped Driver Sharing (Opt-in)**
 
-By default, each Morphium instance gets its own separate InMemoryDriver. To enable sharing between instances with the same database name (crucial for messaging and cross-instance consistency), use `setInMemorySharedDatabases(true)`:
+By default, each Morphium instance gets its own separate InMemoryDriver. To enable sharing between instances with the same database name, use `setInMemorySharedDatabases(true)`:
 
 ```java
 // Enable driver sharing for multiple Morphium instances
@@ -299,105 +295,17 @@ MapReduce in InMemory driver is:
 
 For large-scale MapReduce, consider using real MongoDB with sharding.
 
-## Text Search (v6.1)
-
-The InMemory driver supports MongoDB-compatible full text search using the `$text` query operator.
-
-### Creating a Text Index
-
-```java
-// Using annotations
-@Entity
-@Index(value = "title:text,content:text", options = "name:myTextIndex")
-public class Article {
-    @Id
-    private MorphiumId id;
-    private String title;
-    private String content;
-}
-
-// Or programmatically
-morphium.ensureIndicesFor(Article.class);
-```
-
-### Basic Text Search
-
-```java
-// MongoDB-compatible $text query syntax
-Query<Article> query = morphium.createQueryFor(Article.class);
-query.setRawQuery(Doc.of("$text", Doc.of("$search", "mongodb tutorial")));
-List<Article> results = query.asList();
-```
-
-### Phrase Search
-
-```java
-// Search for exact phrase using quotes
-Query<Article> query = morphium.createQueryFor(Article.class);
-query.setRawQuery(Doc.of("$text", Doc.of("$search", "\"getting started\"")));
-List<Article> results = query.asList();
-```
-
-### Excluding Terms (Negation)
-
-```java
-// Find articles about mongodb but NOT about sharding
-Query<Article> query = morphium.createQueryFor(Article.class);
-query.setRawQuery(Doc.of("$text", Doc.of("$search", "mongodb -sharding")));
-List<Article> results = query.asList();
-```
-
-### Case-Sensitive Search
-
-```java
-// Case-sensitive search (default is case-insensitive)
-Query<Article> query = morphium.createQueryFor(Article.class);
-query.setRawQuery(Doc.of("$text", Doc.of(
-    "$search", "MongoDB",
-    "$caseSensitive", true
-)));
-List<Article> results = query.asList();
-```
-
-### Combining with Other Query Conditions
-
-```java
-// Text search with additional filters
-Query<Article> query = morphium.createQueryFor(Article.class);
-query.setRawQuery(Doc.of(
-    "$text", Doc.of("$search", "tutorial"),
-    "published", true,
-    "category", "technology"
-));
-List<Article> results = query.asList();
-```
-
-### Supported Features
-
-| Feature | Syntax | Example |
-|---------|--------|---------|
-| Word search | `word1 word2` | `"mongodb tutorial"` - matches docs with both words |
-| Phrase search | `"phrase"` | `"\"getting started\""` - matches exact phrase |
-| Negation | `-word` | `"mongodb -sharding"` - excludes docs with "sharding" |
-| Case sensitivity | `$caseSensitive: true` | Case-sensitive matching |
-
-### Not Yet Supported
-
-- `$meta: "textScore"` for relevance scoring
-- `$language` option for language-specific stemming
-- `$diacriticSensitive` option
-
 ## Limitations
 
 ### Not Supported
 - ❌ **Replica Sets**: No replica set simulation
 - ❌ **Sharding**: No shard key or distributed queries
+- ❌ **Full Text Search**: Limited $text operator support
 - ❌ **Advanced Geospatial**: Basic $near/$geoWithin only
 - ❌ **GridFS**: No file storage support
 - ❌ **Time Series Collections**: Not implemented
 - ❌ **Authentication**: No user/role management
-- ✅ **$lookup Joins**: Supported via aggregation pipeline
-- ✅ **Full Text Search**: MongoDB-compatible `$text` queries supported (v6.1)
+- ❌ **$lookup Joins**: Not yet implemented
 
 ### Performance Considerations
 - **Memory Usage**: All data stored in memory
@@ -443,9 +351,8 @@ public void testMultipleInstances() {
 
         // Both share the same driver (sharing enabled)
         // Write with m1, read with m2
-        MyEntity entity = new MyEntity("test");
-        m1.store(entity);
-        MyEntity found = m2.findById(MyEntity.class, entity.getId());
+        m1.store(new MyEntity("test"));
+        MyEntity found = m2.findById(MyEntity.class, id);
 
         // Works correctly!
     }
@@ -517,16 +424,16 @@ See **[Messaging - Built-in Status Monitoring](./messaging.md#built-in-status-mo
 ## Troubleshooting
 
 ### Issue: Change streams not working
-**Solution**: Ensure you're using v6.1+ with the deep copy snapshot fix
+**Solution**: Ensure you're using v6.0+ with the deep copy snapshot fix
 
 ### Issue: Messages not received by all listeners
 **Solution**: Use database-scoped sharing by ensuring all Morphium instances use the same database name
 
 ### Issue: NullPointerException in insert()
-**Solution**: Upgrade to v6.1+ which includes index data structure initialization fix
+**Solution**: Upgrade to v6.0+ which includes index data structure initialization fix
 
 ### Issue: Driver shutdown too early
-**Solution**: v6.1+ includes reference counting to prevent premature shutdown
+**Solution**: v6.0+ includes reference counting to prevent premature shutdown
 
 ## See Also
 

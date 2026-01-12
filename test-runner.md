@@ -34,9 +34,9 @@ Notes:
 ./runtests.sh --rerunfailed --parallel 2
 ```
 
-## Local Cluster (localhost)
+## Local MorphiumServer Cluster
 
-If you have a replica set running locally on `localhost:27017,localhost:27018,localhost:27019` (MongoDB or MorphiumServer), use:
+If you have a MorphiumServer replica set running locally on `localhost:27017,27018,27019`, use:
 
 ```bash
 ./runtests.sh --morphiumserver-local --parallel 2 --restart
@@ -45,23 +45,6 @@ If you have a replica set running locally on `localhost:27017,localhost:27018,lo
 This mode sets:
 - `--driver pooled`
 - `--uri mongodb://localhost:27017,localhost:27018,localhost:27019/morphium_tests`
-
-The runner performs a quick connectivity preflight. If the cluster is not reachable, either start it manually or let the runner auto-start MorphiumServer:
-
-```bash
-./runtests.sh --morphiumserver-local --start-morphiumserver-local --parallel 2 --restart
-```
-
-To keep the locally started cluster running after the test run:
-
-```bash
-./runtests.sh --morphiumserver-local --start-morphiumserver-local --keep-morphiumserver-local --parallel 2 --restart
-```
-
-When auto-start is used, MorphiumServer logs are written to `.morphiumserver-local/logs/`.
-
-Note: `--start-morphiumserver-local` is idempotent. If something is already listening (MongoDB or another MorphiumServer), the runner will just use it.
-`--allow-existing-localhost-rs` is deprecated and has no effect.
 
 If you want to skip specific categories (e.g. if you’re testing “MongoDB compatibility” only), add excludes explicitly:
 
